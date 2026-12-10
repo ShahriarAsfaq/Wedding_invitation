@@ -1,0 +1,12 @@
+BF.rz=setTimeout(bfApply,250)});
+const L={bn:{t:'শুভ বিবাহের আমন্ত্রণ | শাহরিয়ার ও তৃষ্ণা',s:'খুলতে সিলমোহরে ট্যাপ করুন',m:'ম্যাপে দেখুন',o:'English',oa:'Switch to English',h:'প্রজাপতি লুকান',sh:'প্রজাপতি দেখান'},
+ en:{t:'Wedding Invitation | Utsha & Trishna',s:'Tap the wax seal to open',m:'View on map',o:'বাংলা',oa:'বাংলায় দেখুন',h:'Hide butterflies',sh:'Show butterflies'}};
+function setLang(l){root.dataset.lang=l;root.lang=l;const x=L[l],lt=$('.lt');document.title=x.t;seal.setAttribute('aria-label',x.s);$('.ven').setAttribute('aria-label',x.m);
+ lt.textContent=x.o;bfLabel();lt.setAttribute('aria-label',x.oa);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+ fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();bfApply()})}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+$('.lt').addEventListener('click',()=>setLang(root.dataset.lang==='en'?'bn':'en'));
+addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);setLang(root.dataset.lang);
+</script>
+</body>
+</html>
